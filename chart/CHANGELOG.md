@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.4
+
+* No change to the chart or to what the base image is built from: NGINX
+  stays 1.30.8. The base image is built anew from the same sources.
+
+### Project and CI
+
+* Releases are signed and verified with cosign 3.1.6.
+* The workflows' actions and Renovate are updated; when NGINX moves, the
+  pin-checksums workflow writes the changelog line on Renovate's pull
+  request (ioanalytica/renovate-config 1.2.0).
+
 ## 0.3.3
 
 * **NGINX 1.30.8** in the base image, where it was 1.30.7. The release
