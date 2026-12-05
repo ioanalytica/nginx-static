@@ -2,11 +2,12 @@
 
 ## Unreleased
 
-* The base image is built on **Alpine 3.25**, where it was 3.24. Only the
-  build stage changes: what the image contains, NGINX and the static musl
-  1.2.6, zlib 1.4 and PCRE2 10.49 it is linked with, stays at the same
-  versions, now compiled with Alpine 3.25's toolchain. No security fix comes
-  with it; a site's image does not need a rebuild for it.
+* The base image is built on **Alpine 3.25**, where it was 3.24. NGINX and
+  the static musl 1.2.6, zlib 1.4 and PCRE2 10.49 it is linked with stay at
+  the same versions, now compiled with Alpine 3.25's toolchain. The image's
+  `/etc/alpine-release`, `/etc/os-release` and package entries, which
+  scanners read, name Alpine 3.25 and musl 1.2.6-r7 (1.2.6-r3 before). No
+  security fix comes with it; a site's image does not need a rebuild for it.
 
 ## 0.3.4
 
