@@ -28,7 +28,7 @@ k3s 1.37.
 ## 1. A cluster
 
 ```sh
-k3d cluster create nginx-static --image rancher/k3s:v1.37.2-k3s1 \
+k3d cluster create nginx-static --image rancher/k3s:v1.37.3-k3s1 \
   -p "127.0.0.1:8080:80@loadbalancer" -p "127.0.0.1:8443:443@loadbalancer"
 ```
 
