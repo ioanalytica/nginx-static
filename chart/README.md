@@ -255,7 +255,7 @@ The PodDisruptionBudget keeps one pod available through voluntary disruptions su
 
 When a pod is terminated, in a rollout, a scale-down or a node drain, Kubernetes takes it out of the Service's endpoints and sends the container its stop signal at the same time. NGINX in the base image then finishes the requests it has and accepts no new ones, while the ingress controller may still send it some until it has seen the change; those requests fail with a 502.
 
-A preStop hook that sleeps narrows the gap: the container gets its stop signal only after the hook, so NGINX serves on while the pod leaves the endpoints. No request fails only if the sleep outlasts the time the ingress controller takes to drop the pod, which differs from cluster to cluster: measure it, and set the sleep above it. `lifecycle` is the container's `lifecycle`, and empty by default:
+A preStop hook that sleeps narrows the gap: the container gets its stop signal only after the hook, so NGINX serves on while the pod leaves the endpoints. It covers the gap only if it outlasts the time the ingress controller takes to drop the pod, which differs from cluster to cluster: measure it, and set the sleep above it. `lifecycle` is the container's `lifecycle`, and empty by default:
 
 ```yaml
 lifecycle:
@@ -266,7 +266,7 @@ lifecycle:
 
 The hook has to be this `sleep` action, which the kubelet runs itself and which needs Kubernetes 1.30 or later. The base image holds no program besides NGINX, so an `exec` hook that calls `sleep` fails in it, and in every site's image built on it.
 
-The hook and the stop that follows share the pod's `terminationGracePeriodSeconds`, 30 seconds unless the value sets another number. A few seconds of sleep leave NGINX ample time for the requests of a static site; a longer sleep needs a longer grace period. The value is a whole number of seconds; with `0` the pod is killed at once and the hook does not run.
+The hook and the stop that follows share the pod's `terminationGracePeriodSeconds`, 30 seconds unless the value sets another number. What is left of it after the sleep is the time NGINX has to finish the requests it holds; a request that takes longer, such as a large download over a slow connection, is cut off when the pod is killed. Set the grace period to the sleep plus the longest request the site should finish, with a margin. The value is a whole number of seconds; with `0` the pod is killed at once and the hook does not run.
 
 <!-- #endregion shutdown -->
 
