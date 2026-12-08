@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.6
 
 * **Lifecycle hooks and the grace period.** `lifecycle` is the container's
   `lifecycle`, and `terminationGracePeriodSeconds` the pod's. Both are empty
@@ -10,6 +10,10 @@
   endpoints, so a rollout or a node drain fails fewer requests at the
   ingress controller; the README's section Graceful shutdown describes it
   and how to size the sleep and the grace period.
+
+* No change to what the base image is built from: NGINX stays 1.30.8. The
+  base image is built anew from the same sources; a site's image does not
+  need a rebuild for it.
 
 ## 0.3.5
 
