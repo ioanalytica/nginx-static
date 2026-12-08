@@ -13,6 +13,7 @@ documentation covers which group of values.
 | `image`, `containerPort`, `global.imageRegistry`, `global.imagePullSecrets` | [The image](/reference/image) |
 | `resources`, `resourcesPreset`, `probes` | [Resources and probes](/features/resources) |
 | `autoscaling`, `replicaCount`, `pdb` | [Autoscaling](/features/autoscaling) |
+| `lifecycle`, `terminationGracePeriodSeconds` | [Graceful shutdown](/features/shutdown) |
 | `ingress` | [Ingress](/features/ingress) |
 | `redirect` | [Redirect](/features/redirect) |
 | `podSecurityContext`, `containerSecurityContext`, `extraVolumes`, `extraVolumeMounts` | [Security context](/security/security-context) |

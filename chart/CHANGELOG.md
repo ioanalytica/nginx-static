@@ -2,6 +2,15 @@
 
 ## 0.3.5
 
+* **Lifecycle hooks and the grace period.** `lifecycle` is the container's
+  `lifecycle`, and `terminationGracePeriodSeconds` the pod's. Both are empty
+  by default, which renders the Deployment as before. A preStop hook with
+  the `sleep` action (`lifecycle.preStop.sleep.seconds`, Kubernetes 1.30 or
+  later) keeps NGINX serving while a terminated pod leaves the Service's
+  endpoints, so a rollout or a node drain fails fewer requests at the
+  ingress controller; the README's section Graceful shutdown describes it
+  and how to size the sleep and the grace period.
+
 * The base image is built on **Alpine 3.25**, where it was 3.24. NGINX and
   the static musl 1.2.6, zlib 1.4 and PCRE2 10.49 it is linked with stay at
   the same versions, now compiled with Alpine 3.25's toolchain. The image's

@@ -209,6 +209,8 @@ refuses "a second probe handler beside the default" "probes.readiness has more t
     --set probes.readiness.httpGet.path=/ --set probes.readiness.httpGet.port=http
 refuses "a second handler of the liveness probe" "probes.liveness has more than one handler (exec, httpGet)" --set ingress.className=nginx \
     --set-json 'probes.liveness.exec={"command":["true"]}'
+refuses "a grace period with a unit"          "terminationGracePeriodSeconds must be a whole number of seconds" --set ingress.className=nginx --set-string terminationGracePeriodSeconds=30s
+refuses "a negative grace period"             "terminationGracePeriodSeconds must be a whole number of seconds" --set ingress.className=nginx --set terminationGracePeriodSeconds=-1
 refuses "an unknown resources preset"         "resourcesPreset"                     --set ingress.className=nginx --set resourcesPreset=huge
 
 echo "=== Ingress of the site"
@@ -283,6 +285,23 @@ expect "an extra volume reaches the pod"             present 'emptyDir: {}'     
 expect "an extra mount reaches the container"        present 'mountPath: /tmp'             --set ingress.className=nginx "${TMP_VOLUME[@]}"
 expect "no volumes by default"                       absent  'volumes:'                    --set ingress.className=nginx
 expect "no mounts by default"                        absent  'volumeMounts:'               --set ingress.className=nginx
+PRESTOP=(--set lifecycle.preStop.sleep.seconds=5)
+check  "a preStop sleep and a grace period"          --set ingress.className=nginx "${PRESTOP[@]}" --set terminationGracePeriodSeconds=45
+expect "no lifecycle by default"                     absent  'lifecycle:'                  --set ingress.className=nginx
+expect "no grace period by default"                  absent  'terminationGracePeriodSeconds' --set ingress.className=nginx
+expect "a preStop sleep reaches the container"       present 'seconds: 5'                  --set ingress.className=nginx "${PRESTOP[@]}"
+if [ "$(render --set ingress.className=nginx "${PRESTOP[@]}" | grep -A 3 -xF '          lifecycle:' | tr -s ' \n' ' ')" = " lifecycle: preStop: sleep: seconds: 5 " ]; then
+    ok "the lifecycle is the container's, as it is given"
+else
+    fail "the lifecycle is not rendered on the container as given"
+fi
+expect "a grace period reaches the pod"              present '      terminationGracePeriodSeconds: 45' --set ingress.className=nginx --set terminationGracePeriodSeconds=45
+expect "a grace period given as text is a number"    present 'terminationGracePeriodSeconds: 45' --set ingress.className=nginx --set-string terminationGracePeriodSeconds=45
+expect "a grace period given as text is read as decimal" present 'terminationGracePeriodSeconds: 8' --set ingress.className=nginx --set-string terminationGracePeriodSeconds=08
+expect "a leading zero does not make it octal"       present 'terminationGracePeriodSeconds: 10' --set ingress.className=nginx --set-string terminationGracePeriodSeconds=010
+expect "a grace period from a values file is a whole number" present 'terminationGracePeriodSeconds: 3600000' --set ingress.className=nginx --set-json 'terminationGracePeriodSeconds=3600000.0'
+expect "a grace period of 0 is rendered"             present 'terminationGracePeriodSeconds: 0' --set ingress.className=nginx --set terminationGracePeriodSeconds=0
+expect "a grace period set to null is left out"      absent  'terminationGracePeriodSeconds' --set ingress.className=nginx --set-json 'terminationGracePeriodSeconds=null'
 expect "a security context reaches the pod"          present 'runAsNonRoot: true'          --set ingress.className=nginx --set podSecurityContext.runAsNonRoot=true
 expect "pod annotations are rendered as templates"   present "release: 'tst'"               --set ingress.className=nginx --set-json 'podAnnotations={"release":"{{ .Release.Name }}"}'
 expect "a node selector reaches the pod"             present 'disktype: ssd'               --set ingress.className=nginx --set nodeSelector.disktype=ssd
