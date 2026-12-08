@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.5
+## Unreleased
 
 * **Lifecycle hooks and the grace period.** `lifecycle` is the container's
   `lifecycle`, and `terminationGracePeriodSeconds` the pod's. Both are empty
@@ -10,6 +10,8 @@
   endpoints, so a rollout or a node drain fails fewer requests at the
   ingress controller; the README's section Graceful shutdown describes it
   and how to size the sleep and the grace period.
+
+## 0.3.5
 
 * The base image is built on **Alpine 3.25**, where it was 3.24. NGINX and
   the static musl 1.2.6, zlib 1.4 and PCRE2 10.49 it is linked with stay at
