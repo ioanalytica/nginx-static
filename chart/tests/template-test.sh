@@ -209,6 +209,8 @@ refuses "a second probe handler beside the default" "probes.readiness has more t
     --set probes.readiness.httpGet.path=/ --set probes.readiness.httpGet.port=http
 refuses "a second handler of the liveness probe" "probes.liveness has more than one handler (exec, httpGet)" --set ingress.className=nginx \
     --set-json 'probes.liveness.exec={"command":["true"]}'
+refuses "a grace period with a unit"          "terminationGracePeriodSeconds must be a whole number of seconds" --set ingress.className=nginx --set-string terminationGracePeriodSeconds=30s
+refuses "a negative grace period"             "terminationGracePeriodSeconds must be a whole number of seconds" --set ingress.className=nginx --set terminationGracePeriodSeconds=-1
 refuses "an unknown resources preset"         "resourcesPreset"                     --set ingress.className=nginx --set resourcesPreset=huge
 
 echo "=== Ingress of the site"
@@ -295,6 +297,9 @@ else
 fi
 expect "a grace period reaches the pod"              present '      terminationGracePeriodSeconds: 45' --set ingress.className=nginx --set terminationGracePeriodSeconds=45
 expect "a grace period given as text is a number"    present 'terminationGracePeriodSeconds: 45' --set ingress.className=nginx --set-string terminationGracePeriodSeconds=45
+expect "a grace period given as text is read as decimal" present 'terminationGracePeriodSeconds: 8' --set ingress.className=nginx --set-string terminationGracePeriodSeconds=08
+expect "a leading zero does not make it octal"       present 'terminationGracePeriodSeconds: 10' --set ingress.className=nginx --set-string terminationGracePeriodSeconds=010
+expect "a grace period from a values file is a whole number" present 'terminationGracePeriodSeconds: 3600000' --set ingress.className=nginx --set-json 'terminationGracePeriodSeconds=3600000.0'
 expect "a grace period of 0 is rendered"             present 'terminationGracePeriodSeconds: 0' --set ingress.className=nginx --set terminationGracePeriodSeconds=0
 expect "a grace period set to null is left out"      absent  'terminationGracePeriodSeconds' --set ingress.className=nginx --set-json 'terminationGracePeriodSeconds=null'
 expect "a security context reaches the pod"          present 'runAsNonRoot: true'          --set ingress.className=nginx --set podSecurityContext.runAsNonRoot=true

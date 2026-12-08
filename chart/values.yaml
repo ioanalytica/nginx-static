@@ -108,8 +108,8 @@ probes:
 
 ## A pod that is terminated is taken out of the Service's endpoints and gets
 ## its stop signal at the same time, and an ingress controller needs a moment
-## to stop sending to it. A preStop hook that sleeps keeps NGINX serving for
-## that moment. The base image holds no program besides NGINX, so the hook
+## to stop sending to it. A preStop hook that sleeps keeps NGINX serving
+## meanwhile; it has to outlast that moment to cover it. The base image holds no program besides NGINX, so the hook
 ## has to be the kubelet's own `sleep` (Kubernetes 1.30 or later), not an
 ## `exec`.
 ##

@@ -37,9 +37,22 @@ spec:
       {{- with .Values.affinity }}
       affinity: {{- toYaml . | nindent 8 }}
       {{- end }}
+      {{- /*
+      A number from a values file is a float64, one from --set an int64, and
+      --set-string gives text. Text is read as decimal digits, so "08" is 8;
+      anything else is refused, not turned into 0, which would skip the
+      preStop hook.
+      */}}
       {{- $grace := .Values.terminationGracePeriodSeconds }}
       {{- if and (not (kindIs "invalid" $grace)) (ne (toString $grace) "") }}
-      terminationGracePeriodSeconds: {{ int64 $grace }}
+      {{- $seconds := toString $grace }}
+      {{- if kindIs "float64" $grace }}
+      {{- $seconds = toString (int64 $grace) }}
+      {{- end }}
+      {{- if not (regexMatch "^[0-9]+$" $seconds) }}
+      {{- fail (printf "terminationGracePeriodSeconds must be a whole number of seconds, got %q" (toString $grace)) }}
+      {{- end }}
+      terminationGracePeriodSeconds: {{ regexReplaceAll "^0+([0-9])" $seconds "${1}" }}
       {{- end }}
       containers:
         {{- /*

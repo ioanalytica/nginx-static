@@ -7,8 +7,9 @@
   by default, which renders the Deployment as before. A preStop hook with
   the `sleep` action (`lifecycle.preStop.sleep.seconds`, Kubernetes 1.30 or
   later) keeps NGINX serving while a terminated pod leaves the Service's
-  endpoints, so a rollout or a node drain loses no request at the ingress
-  controller; the README's section Graceful shutdown describes it.
+  endpoints, so a rollout or a node drain fails fewer requests at the
+  ingress controller, and none once the sleep outlasts the controller's
+  endpoint update; the README's section Graceful shutdown describes it.
 
 * The base image is built on **Alpine 3.25**, where it was 3.24. NGINX and
   the static musl 1.2.6, zlib 1.4 and PCRE2 10.49 it is linked with stay at
