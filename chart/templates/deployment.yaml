@@ -37,6 +37,10 @@ spec:
       {{- with .Values.affinity }}
       affinity: {{- toYaml . | nindent 8 }}
       {{- end }}
+      {{- $grace := .Values.terminationGracePeriodSeconds }}
+      {{- if and (not (kindIs "invalid" $grace)) (ne (toString $grace) "") }}
+      terminationGracePeriodSeconds: {{ int64 $grace }}
+      {{- end }}
       containers:
         {{- /*
         Named after the release, so that the name is unique per release: a
@@ -67,6 +71,9 @@ spec:
           resources: {{- include "common.resources.preset" (dict "type" .Values.resourcesPreset) | nindent 12 }}
           {{- else if .Values.resources }}
           resources: {{- toYaml .Values.resources | nindent 12 }}
+          {{- end }}
+          {{- with .Values.lifecycle }}
+          lifecycle: {{- toYaml . | nindent 12 }}
           {{- end }}
           {{- with .Values.extraVolumeMounts }}
           volumeMounts: {{- include "common.tplvalues.render" (dict "value" . "context" $) | nindent 12 }}

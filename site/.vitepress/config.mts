@@ -68,6 +68,7 @@ export default defineConfig({
           { text: 'Redirect', link: '/features/redirect' },
           { text: 'Autoscaling', link: '/features/autoscaling' },
           { text: 'Resources and probes', link: '/features/resources' },
+          { text: 'Graceful shutdown', link: '/features/shutdown' },
         ],
       },
       {

@@ -249,6 +249,27 @@ The PodDisruptionBudget keeps one pod available through voluntary disruptions su
 
 <!-- #endregion autoscaling -->
 
+### Graceful shutdown
+
+<!-- #region shutdown -->
+
+When a pod is terminated, in a rollout, a scale-down or a node drain, Kubernetes takes it out of the Service's endpoints and sends the container its stop signal at the same time. NGINX in the base image then finishes the requests it has and accepts no new ones, while the ingress controller may still send it some until it has seen the change; those requests fail with a 502.
+
+A preStop hook that sleeps closes the gap: the container gets its stop signal only after the hook, so NGINX serves on while the pod leaves the endpoints. `lifecycle` is the container's `lifecycle`, and empty by default:
+
+```yaml
+lifecycle:
+  preStop:
+    sleep:
+      seconds: 5
+```
+
+The hook has to be this `sleep` action, which the kubelet runs itself and which needs Kubernetes 1.30 or later. The base image holds no program besides NGINX, so an `exec` hook that calls `sleep` fails in it, and in every site's image built on it.
+
+The hook and the stop that follows share the pod's `terminationGracePeriodSeconds`, 30 seconds unless the value sets another number. A few seconds of sleep leave NGINX ample time for the requests of a static site; a longer sleep needs a longer grace period.
+
+<!-- #endregion shutdown -->
+
 ### Ingress
 
 <!-- #region ingress -->

@@ -241,6 +241,19 @@
         }
       }
     },
+    "lifecycle": {
+      "description": "Lifecycle hooks of the container, such as a preStop sleep that keeps NGINX serving while the pod leaves the endpoints",
+      "type": "object",
+      "default": {}
+    },
+    "terminationGracePeriodSeconds": {
+      "description": "Seconds a terminated pod has for its preStop hook and to finish its requests; empty leaves it out, and Kubernetes gives it 30",
+      "type": [
+        "integer",
+        "string"
+      ],
+      "default": ""
+    },
     "podSecurityContext": {
       "description": "Security context of the pod",
       "type": "object",

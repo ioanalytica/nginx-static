@@ -106,6 +106,24 @@ probes:
   startup:
     enabled: false
 
+## A pod that is terminated is taken out of the Service's endpoints and gets
+## its stop signal at the same time, and an ingress controller needs a moment
+## to stop sending to it. A preStop hook that sleeps keeps NGINX serving for
+## that moment. The base image holds no program besides NGINX, so the hook
+## has to be the kubelet's own `sleep` (Kubernetes 1.30 or later), not an
+## `exec`.
+##
+## @param lifecycle Lifecycle hooks of the container, such as a preStop sleep that keeps NGINX serving while the pod leaves the endpoints
+## @param terminationGracePeriodSeconds Seconds a terminated pod has for its preStop hook and to finish its requests; empty leaves it out, and Kubernetes gives it 30
+##
+lifecycle: {}
+## Example:
+## lifecycle:
+##   preStop:
+##     sleep:
+##       seconds: 5
+terminationGracePeriodSeconds: ""
+
 ## @param podSecurityContext Security context of the pod
 ## @param containerSecurityContext Security context of the container
 ## @param extraVolumes Extra volumes of the pod, such as an emptyDir for /tmp under a read-only root filesystem

@@ -22,7 +22,7 @@ chart expects of one that is built on something else.
 
 | Resource | Rendered | Described under |
 |---|---|---|
-| Deployment of the site's image | always | [The image](/reference/image), [Resources and probes](/features/resources) |
+| Deployment of the site's image | always | [The image](/reference/image), [Resources and probes](/features/resources), [Graceful shutdown](/features/shutdown) |
 | Service | always | [Parameters](/reference/parameters) |
 | HorizontalPodAutoscaler | with `autoscaling.enabled`, the default | [Autoscaling](/features/autoscaling) |
 | PodDisruptionBudget | with `pdb.enabled`, the default | [Autoscaling](/features/autoscaling) |
