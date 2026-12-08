@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.5
 
 * The base image is built on **Alpine 3.25**, where it was 3.24. NGINX and
   the static musl 1.2.6, zlib 1.4 and PCRE2 10.49 it is linked with stay at
@@ -8,6 +8,11 @@
   `/etc/alpine-release`, `/etc/os-release` and package entries, which
   scanners read, name Alpine 3.25 and musl 1.2.6-r7 (1.2.6-r3 before). No
   security fix comes with it; a site's image does not need a rebuild for it.
+
+### Project and CI
+
+* The release workflow pushes through a local registry 3.1.3 (3.1.2 before);
+  the workflows' actions are updated.
 
 ## 0.3.4
 
