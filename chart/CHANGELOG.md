@@ -1,8 +1,16 @@
 # Changelog
 
-## Unreleased
+## 0.3.7
 
-* **NGINX 1.30.9** in the base image, where it was 1.30.8. A site's image has to be rebuilt on this version to run it.
+* **NGINX 1.30.9** in the base image, where it was 1.30.8. It fixes six
+  vulnerabilities: a use-after-free when discarding a request body
+  (CVE-2026-137663), a segmentation fault in TLS 1.3 keepalive connections
+  (CVE-2026-141128), a buffer overflow with `underscores_in_headers`
+  (CVE-2026-141132), a memory disclosure through `$document_root`
+  (CVE-2026-141133), a use-after-free in HTTP/3 with OCSP (CVE-2026-141135)
+  and a buffer overflow in `ngx_http_mp4_module` (CVE-2026-141138). A site's
+  image has to be rebuilt on this version to run it; rebuilding is
+  recommended.
 
 ## 0.3.6
 
