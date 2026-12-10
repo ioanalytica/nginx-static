@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+* **NGINX 1.30.9** in the base image, where it was 1.30.8. A site's image has to be rebuilt on this version to run it.
+
 ## 0.3.6
 
 * **Lifecycle hooks and the grace period.** `lifecycle` is the container's
