@@ -132,7 +132,7 @@ jobs:
     # from there into GHCR (the push step below).
     services:
       registry:
-        image: registry:3.1.4@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a
+        image: registry:3.1.5@sha256:b16f50434f3fc0f545c4b340b166b0d80f229c027859729bff1407396d006586
         ports:
           - 5000:5000
     outputs:
@@ -343,7 +343,7 @@ jobs:
           latest="$(scripts/release-is-latest.sh "$GITHUB_REF_NAME" <<<"$published")"
           echo "latest=$latest" | tee -a "$GITHUB_OUTPUT"
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           name: Version ${{ github.ref_name }}
           files: ${{ runner.temp }}/chart/nginx-static-*.tgz
