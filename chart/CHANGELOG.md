@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+* The base image is built on **Alpine 3.25.1**, where it was 3.25.0. The
+  image's `/etc/alpine-release` and `/etc/os-release`, which scanners read,
+  name Alpine 3.25.1. NGINX stays 1.30.9. No security fix comes with it; a
+  site's image does not need a rebuild for it.
+
+### Project and CI
+
+* hadolint 2.18.0 checks the Dockerfiles, and the workflow that validates
+  the Renovate configuration runs Renovate 45.57.0.
+
 ## 0.3.7
 
 * **NGINX 1.30.9** in the base image, where it was 1.30.8. It fixes six
