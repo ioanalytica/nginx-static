@@ -11,13 +11,13 @@ runs:
       shell: bash
       env:
         # renovate: datasource=github-releases depName=hadolint/hadolint
-        HADOLINT_VERSION: 2.18.0
+        HADOLINT_VERSION: 2.19.0
         # The sum of hadolint-linux-x86_64 in the release's checksums.sha256.
         # Not read from the release at run time: a replaced release would
         # bring its own sums. It moves with the version: the workflow
         # pin-checksums.yml fills it on Renovate's pull request
         # (.github/checksums.yaml), and this step fails until it matches.
-        HADOLINT_SHA256: 5b4c1223c8490760ac79cc6993233a265c6f939ebd76c6abe86b4780b4753c68
+        HADOLINT_SHA256: be87c92c3ffa61ebaaa241784b133250fdc024f3c15c3b86a02137d967af599c
       run: |
         # The job runs on x64; an arm64 runner would get a binary it cannot
         # run.
